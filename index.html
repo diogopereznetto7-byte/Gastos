@@ -141,29 +141,6 @@ li.day{padding:10px 0 2px}
 .drop{border-color:#a855f7}
 .primary{box-shadow:0 0 22px -4px #a855f7}
 @media(prefers-reduced-motion:reduce){.card::before{background:linear-gradient(135deg,#7c3aed,#e879f9)}.card{box-shadow:0 0 26px -6px rgba(168,85,247,.6)}}
-/* esfera de energia roxa */
-.meter{background:radial-gradient(circle at 82% 45%,#5b21b6 0,#2e1065 28%,#12021f 62%,#07010d 100%);box-shadow:0 20px 60px -18px #7c3aed}
-.orb{position:absolute;right:clamp(-30px,4vw,40px);top:50%;width:230px;height:230px;transform:translateY(-50%);pointer-events:none}
-.orb i{position:absolute;border-radius:50%;display:block}
-.orb .core{inset:55px;background:radial-gradient(circle,#fff 0,#f5d0fe 18%,#c084fc 38%,#7c3aed 62%,rgba(76,29,149,0) 75%);box-shadow:0 0 40px 10px #a855f7,0 0 90px 30px rgba(124,58,237,.7),0 0 160px 60px rgba(76,29,149,.5);animation:pulse 2.4s ease-in-out infinite}
-.orb .sw{inset:20px;background:conic-gradient(from 0deg,transparent,#e879f9 12%,transparent 25%,#7c3aed 45%,transparent 60%,#c084fc 78%,transparent);filter:blur(6px);opacity:.85;animation:spin 3s linear infinite}
-.orb .s2{inset:0;opacity:.5;filter:blur(10px);animation-duration:5s;animation-direction:reverse}
-.orb .r,.orb .b{width:26px;height:26px;left:calc(50% - 13px);top:calc(50% - 13px);animation:orbit 3.6s cubic-bezier(.45,0,.55,1) infinite}
-.orb .r{background:radial-gradient(circle,#fff,#f87171 40%,#dc2626 70%,transparent);box-shadow:0 0 22px 8px rgba(239,68,68,.8)}
-.orb .b{background:radial-gradient(circle,#fff,#60a5fa 40%,#2563eb 70%,transparent);box-shadow:0 0 22px 8px rgba(59,130,246,.8);animation-delay:-1.8s}
-.orb .sp{width:4px;height:4px;left:50%;top:50%;background:#f5d0fe;box-shadow:0 0 8px 2px #e879f9;animation:spark 2.2s linear infinite}
-.orb .p2{animation-delay:-.7s;animation-duration:2.8s}.orb .p3{animation-delay:-1.4s;animation-duration:1.9s}
-@keyframes pulse{50%{transform:scale(1.1);filter:brightness(1.25)}}
-@keyframes orbit{0%{transform:rotate(0deg) translateX(108px) scale(1);opacity:1}70%{opacity:1}100%{transform:rotate(540deg) translateX(0) scale(.2);opacity:0}}
-@keyframes spark{0%{transform:rotate(0) translateX(20px);opacity:0}20%{opacity:1}100%{transform:rotate(300deg) translateX(115px);opacity:0}}
-.meter .scale{background:rgba(255,255,255,.18)}.meter .scale i{background:linear-gradient(90deg,#c084fc,#fff)}.meter .scale b{background:#e879f9;box-shadow:0 0 10px #e879f9}
-.meter .big{text-shadow:0 0 24px rgba(192,132,252,.7)}
-@media(max-width:600px){.orb{right:-70px;top:30%;opacity:.7}}
-@media(prefers-reduced-motion:reduce){.orb .r,.orb .b,.orb .sp{display:none}}
-.instb{background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;border:0;font-weight:600;box-shadow:0 0 22px -4px #a855f7;margin-left:auto}
-.bkd{position:fixed;inset:0;background:rgba(7,1,13,.6);display:grid;place-items:center;padding:16px;z-index:10}.bkd[hidden]{display:none}
-.bkc{max-width:420px;width:100%;animation:none}.bkimp{display:grid;place-items:center;min-height:44px;border-radius:10px;color:#fff;font-weight:600;cursor:pointer;margin-top:10px}
-.bkimp input{position:absolute;width:1px;height:1px;opacity:0}
 </style>
 </head>
 <body>
@@ -203,7 +180,7 @@ li.day{padding:10px 0 2px}
     </section>
 
     <section class="card meter" aria-live="polite">
-      <div class="orb" aria-hidden="true"><i class="sw"></i><i class="sw s2"></i><i class="core"></i><i class="r"></i><i class="b"></i><i class="sp"></i><i class="sp p2"></i><i class="sp p3"></i></div>
+      <svg class="deco" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="110"/><circle cx="130" cy="130" r="80"/><circle cx="130" cy="130" r="50"/></svg>
       <div class="lbl">Saldo do mês</div>
       <div class="big" id="bal">R$ 0,00</div>
       <div class="scale" aria-hidden="true"><i id="sc"></i><b id="sp"></b></div>
